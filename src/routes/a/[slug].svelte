@@ -1,15 +1,7 @@
 <script context="module">
   import { convertJSOnToHTML } from "../../helpers";
+  import theme from "../../helpers/theme";
   export async function preload({ params, query }) {
-    const theme = {
-      page: "bg-gray-900 h-screen",
-      container: "container mx-auto text-gray-500 max-w-4xl",
-      title: "text-6xl mb-4",
-      article: {
-        h2: "text-2xl mb-4",
-        paragraph: "italic mb-4"
-      }
-    };
     // the `slug` parameter is available because
     // this file is called [slug].svelte
     const res = await this.fetch(`a/${params.slug}.json`);
