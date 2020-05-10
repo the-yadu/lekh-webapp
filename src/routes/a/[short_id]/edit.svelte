@@ -34,7 +34,7 @@
       editor
         .save()
         .then(outputData => {
-          // TODO: fix author and title
+          // TODO: fix author
           api.put("articles/" + post._id, {
             title: post.title,
             json_data: outputData,

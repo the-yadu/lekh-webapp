@@ -5,7 +5,7 @@
     // the `slug` parameter is available because
     // this file is called [slug].svelte
     const { data } = await api.get(`articles?short_id=${params.short_id}`);
-    console.log(data);
+
     const html = convertJSOnToHTML(data[0].json_data, theme);
 
     return {
