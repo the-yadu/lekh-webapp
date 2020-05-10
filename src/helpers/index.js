@@ -1,3 +1,4 @@
+export * from './axios';
 export const convertJSOnToHTML = function (json, theme) {
     var html = '';
     json.blocks.forEach(function (block) {

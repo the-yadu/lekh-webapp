@@ -1,22 +1,18 @@
 <script context="module">
-  import { convertJSOnToHTML } from "../../helpers";
+  import { convertJSOnToHTML, api } from "../../helpers";
   import theme from "../../helpers/theme";
   export async function preload({ params, query }) {
     // the `slug` parameter is available because
     // this file is called [slug].svelte
-    const res = await this.fetch(`a/${params.slug}.json`);
-    const data = await res.json();
+    const { data } = await api.get(`articles?short_id=${params.short_id}`);
+    console.log(data);
+    const html = convertJSOnToHTML(data[0].json_data, theme);
 
-    const html = convertJSOnToHTML(data.data, theme);
-    if (res.status === 200) {
-      return {
-        post: { title: data.title, html },
-        title: data.title,
-        theme: theme
-      };
-    } else {
-      this.error(res.status, data.message);
-    }
+    return {
+      post: { title: data[0].title, html },
+      title: data.title,
+      theme: theme
+    };
   }
 </script>
 
