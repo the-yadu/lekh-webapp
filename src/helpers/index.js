@@ -3,7 +3,6 @@ export * from './theme';
 export const convertJSOnToHTML = function (json, theme) {
     var html = '';
     json.blocks.forEach(function (block) {
-        console.log(theme)
         switch (block.type) {
             case 'header':
                 html += `<h${block.data.level} class="${theme.article["h" + block.data.level]}">${block.data.text}</h${block.data.level}>`;
