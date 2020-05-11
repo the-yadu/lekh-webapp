@@ -1,6 +1,5 @@
 <script context="module">
-  import { convertJSOnToHTML, api } from "../../helpers";
-  import theme from "../../helpers/theme";
+  import { convertJSOnToHTML, api, theme } from "../../../helpers";
   export async function preload({ params, query }) {
     // the `slug` parameter is available because
     // this file is called [slug].svelte

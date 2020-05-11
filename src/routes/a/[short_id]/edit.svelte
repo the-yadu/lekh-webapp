@@ -1,5 +1,5 @@
 <script context="module">
-  import { api } from "../../../helpers/axios";
+  import { api, theme } from "../../../helpers";
   export async function preload({ params, query }) {
     const { data } = await api.get("/articles/?short_id=" + params.short_id);
     return { post: data[0] };
@@ -8,7 +8,6 @@
 
 <script>
   import { onMount } from "svelte";
-  import theme from "../../../helpers/theme.js";
   export let post;
   console.log("POST", post);
 

@@ -1,4 +1,4 @@
-export default {
+export const theme = {
     page: "bg-gray-100 h-screen",
     container: "container mx-auto text-gray-900 max-w-4xl",
     title: "text-6xl mb-4",
