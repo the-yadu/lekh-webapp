@@ -9,7 +9,6 @@
 <script>
   import { onMount } from "svelte";
   export let post;
-  console.log("POST", post);
 
   onMount(() => {
     const editor = new EditorJS({
