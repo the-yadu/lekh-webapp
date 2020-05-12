@@ -1,75 +1,81 @@
 <script>
-  export let segment;
+  import { fly } from "svelte/transition";
+  let menuOpen = false;
 </script>
 
 <style>
-  nav {
-    border-bottom: 1px solid rgba(255, 62, 0, 0.1);
-    font-weight: 300;
-    padding: 0 1em;
+  .menu-icon {
+    height: 30px;
+    width: 30px;
+    position: fixed;
+    z-index: 2;
+    left: 50px;
+    top: 30px;
+    cursor: pointer;
   }
-
-  ul {
-    margin: 0;
-    padding: 0;
-  }
-
-  /* clearfix */
-  ul::after {
-    content: "";
-    display: block;
-    clear: both;
-  }
-
-  li {
-    display: block;
-    float: left;
-  }
-
-  [aria-current] {
-    position: relative;
-    display: inline-block;
-  }
-
-  [aria-current]::after {
-    position: absolute;
-    content: "";
-    width: calc(100% - 1em);
+  .menu-icon__line {
     height: 2px;
-    background-color: rgb(255, 62, 0);
+    width: 30px;
     display: block;
-    bottom: -1px;
+    margin-bottom: 4px;
   }
-
-  a {
-    text-decoration: none;
-    padding: 1em 0.5em;
-    display: block;
+  .menu-icon__line-left {
+    width: 15px;
+  }
+  .menu-icon__line-right {
+    width: 15px;
+    float: right;
   }
 </style>
 
-<nav>
-  <ul>
-    <li>
-      <a aria-current={segment === undefined ? 'page' : undefined} href=".">
-        home
-      </a>
-    </li>
-    <li>
-      <a aria-current={segment === 'about' ? 'page' : undefined} href="about">
-        about
-      </a>
-    </li>
+{#if !menuOpen}
+  <div
+    class="menu-icon"
+    transition:fly
+    class:hidden={menuOpen}
+    on:click={() => (menuOpen = !menuOpen)}>
+    <span class="bg-gray-900 menu-icon__line menu-icon__line-left" />
+    <span class="bg-gray-900 menu-icon__line" />
+    <span class="bg-gray-900 menu-icon__line menu-icon__line-right" />
+  </div>
+{:else}
+  <div
+    class="fixed top-0 left-0 bg-gray-100 nav"
+    class:hidden={!menuOpen}
+    transition:fly>
 
-    <!-- for the blog link, we're using rel=prefetch so that Sapper prefetches
-		     the blog data when we hover over the link or tap it on a touchscreen -->
-    <li>
-      <a
-        rel="prefetch"
-        aria-current={segment === 'blog' ? 'page' : undefined}
-        href="blog">
-        blog
-      </a>
-    </li>
-  </ul>
-</nav>
+    <button
+      class="fixed right-0 px-4 py-2 m-2 border rounded shadow pointer"
+      on:click={() => (menuOpen = !menuOpen)}>
+      X
+    </button>
+    <div class="flex w-screen h-screen nav__content">
+      <div class="m-auto">
+        <a
+          href="/"
+          on:click={() => (menuOpen = !menuOpen)}
+          class="block p-4 md:inline-block hover:bg-white pointer hover:shadow">
+          Home
+        </a>
+        <a
+          href="/about"
+          on:click={() => (menuOpen = !menuOpen)}
+          class="block p-4 md:inline-block hover:bg-white pointer hover:shadow">
+          About
+        </a>
+        <a
+          href="/auth/signup"
+          on:click={() => (menuOpen = !menuOpen)}
+          class="block p-4 md:inline-block hover:bg-white pointer hover:shadow">
+          Sign up
+        </a>
+        <a
+          href="/login"
+          on:click={() => (menuOpen = !menuOpen)}
+          class="block p-4 md:inline-block hover:bg-white pointer hover:shadow">
+          Login
+        </a>
+      </div>
+    </div>
+  </div>
+{/if}
