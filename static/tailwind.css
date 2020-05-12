@@ -8,5 +8,19 @@ h2{
 h3{
     @apply text-xl
 }
+.btn{
+    @apply p-2 ;
+    @apply border ;
+    @apply rounded;
+    @apply shadow;
+}
+.btn.btn-primary{
+    @apply text-gray-100;
+    @apply bg-gray-700;
+}
+.btn.btn-secondary{
+    @apply text-gray-900;
+    @apply border-gray-700;
+}
 @tailwind components;
 @tailwind utilities;

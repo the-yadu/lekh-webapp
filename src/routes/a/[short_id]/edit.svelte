@@ -1,5 +1,6 @@
 <script context="module">
   import { api, theme } from "../../../helpers";
+  import { userStore } from "../../../stores";
   export async function preload({ params, query }) {
     const { data } = await api.get("/articles/?short_id=" + params.short_id);
     return { post: data[0] };
@@ -9,10 +10,24 @@
 <script>
   import { onMount } from "svelte";
   export let post;
-
   onMount(() => {
+    function saveData() {
+      editor
+        .save()
+        .then(outputData => {
+          api.put("articles/" + post._id, {
+            title: post.title,
+            json_data: outputData,
+            author: $userStore.id
+          });
+        })
+        .catch(error => {
+          console.log("Saving failed: ", error);
+        });
+    }
     const editor = new EditorJS({
       autofocus: true,
+      onChange: saveData,
       tools: {
         image: SimpleImage,
         header: {
@@ -27,22 +42,6 @@
       },
       ...(post.json_data && { data: post.json_data })
     });
-
-    setInterval(function() {
-      editor
-        .save()
-        .then(outputData => {
-          // TODO: fix author
-          api.put("articles/" + post._id, {
-            title: post.title,
-            json_data: outputData,
-            author: "hum h bro"
-          });
-        })
-        .catch(error => {
-          console.log("Saving failed: ", error);
-        });
-    }, 10000);
   });
 </script>
 
@@ -62,8 +61,7 @@
       contentEditable="true"
       placeholder="Title..."
       bind:value={post.title} />
-
-    <div class={theme.article} id="editorjs" />
+    <div id="editorjs" />
 
   </div>
 </div>

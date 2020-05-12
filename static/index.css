@@ -590,6 +590,23 @@ h3{
   font-size: 1.25rem
 }
 
+.btn{
+  padding: 0.5rem;
+  border-width: 1px;
+  border-radius: 0.25rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.btn.btn-primary{
+  color: #f7fafc;
+  background-color: #4a5568;
+}
+
+.btn.btn-secondary{
+  color: #1a202c;
+  border-color: #4a5568;
+}
+
 .container {
   width: 100%;
 }

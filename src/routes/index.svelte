@@ -3,10 +3,8 @@
   export async function preload() {
     try {
       const { data } = await api.get("/articles?_limit=3&_sort=createdAt:DESC");
-      console.log(data);
       return { articles: data };
     } catch (error) {
-      console.log(error.res);
       return { articles: null };
     }
   }
