@@ -48,9 +48,11 @@
     </button>
     <div class="flex w-screen h-screen nav__content">
       <div class="m-auto" on:click={() => (menuOpen = !menuOpen)}>
-        <h1 class="text-center">
-          <a href={`/u/${$userStore.id}`}>Hi {$userStore.username}!</a>
-        </h1>
+        {#if $userStore}
+          <h1 class="text-center">
+            <a href={`/u/${$userStore.id}`}>Hi {$userStore.username}!</a>
+          </h1>
+        {/if}
         <a
           href="/"
           class="block p-4 text-2xl md:inline-block hover:bg-white pointer hover:shadow">
