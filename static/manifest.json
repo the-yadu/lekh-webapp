@@ -1,9 +1,9 @@
 {
-	"background_color": "#ffffff",
+	"background_color": "#3e3e3e",
 	"theme_color": "#333333",
-	"name": "TODO",
-	"short_name": "TODO",
-	"display": "minimal-ui",
+	"name": "LEKH",
+	"short_name": "LEKH",
+	"display": "fullscreen",
 	"start_url": "/",
 	"icons": [
 		{
