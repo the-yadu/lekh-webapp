@@ -20,21 +20,20 @@
 
 <div class="p-4 text-center text-gray-900 bg-gray-100 lg:p-48">
   <h1 class="text-6xl">LEKH.PW</h1>
-  <h2 class="text-2xl">
-    LEKH is a Hindi word for article
-    <br />
-    PW can means professional or personal writing
-  </h2>
+  <h2 class="text-2xl">LEKH is a Hindi word for article</h2>
+  <p class="text-2xl">PW can means professional or personal writing</p>
 </div>
-<div class="p-4 bg-gray-200 md:p-12 lg:p-24 ">
-  <p class="container mx-auto text-4xl text-gray-900">
-    A clean/minimalist blog
+<div class="p-4 bg-gray-200 ">
+  <p class="container mx-auto text-gray-900">
+    A clean and and appealing blogging platform which focuses on reading and
+    writing pleasure. No promotional content, no ads and no branding of any
+    kind.
   </p>
 </div>
 
 <!-- Sample articles to begin reading -->
 {#if articles}
-  <div class="p-4 bg-gray-100 md:p-12 lg:p-24 ">
+  <div class="p-4 bg-gray-100 ">
     <h2 class="container mx-auto text-4xl ">Just something to start reading</h2>
     <div class="container mx-auto text-2xl text-gray-900">
       {#each articles as article}
