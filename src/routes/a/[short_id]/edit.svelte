@@ -10,8 +10,9 @@
 <script>
   import { onMount } from "svelte";
   export let post;
+  let saveData;
   onMount(() => {
-    function saveData() {
+    saveData = () => {
       editor
         .save()
         .then(outputData => {
@@ -24,18 +25,23 @@
         .catch(error => {
           console.log("Saving failed: ", error);
         });
-    }
+    };
     const editor = new EditorJS({
-      autofocus: true,
+      // autofocus: true,
       onChange: saveData,
       tools: {
         image: SimpleImage,
+        paragraph: {
+          config: {
+            placeholder: "Tell your story..."
+          }
+        },
         header: {
           class: Header,
           config: {
             placeholder: "Enter a header",
             levels: [1, 2, 3],
-            defaultLevel: 3
+            defaultLevel: 1
           }
         },
         list: List
@@ -60,6 +66,7 @@
       class={(theme.title = ' bg-transparent text-6xl w-full outline-none')}
       contentEditable="true"
       placeholder="Title..."
+      onblur={saveData}
       bind:value={post.title} />
     <div id="editorjs" />
 
