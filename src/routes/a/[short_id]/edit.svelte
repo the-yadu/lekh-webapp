@@ -60,15 +60,13 @@
 <svelte:head>
   <!-- <title>{post.title}</title> -->
 </svelte:head>
-<div class={theme.page}>
-  <div class={theme.container}>
-    <input
-      class={(theme.title = ' bg-transparent text-6xl w-full outline-none')}
-      contentEditable="true"
-      placeholder="Title..."
-      onblur={saveData}
-      bind:value={post.title} />
-    <div id="editorjs" />
+<div class="container p-4 mx-auto">
+  <input
+    class={'bg-transparent text-6xl w-full outline-none'}
+    contentEditable="true"
+    placeholder="Title..."
+    onblur={saveData}
+    bind:value={post.title} />
+  <div id="editorjs" />
 
-  </div>
 </div>

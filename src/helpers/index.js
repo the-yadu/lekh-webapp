@@ -1,17 +1,17 @@
 export * from './axios';
 export * from './theme';
-export const convertJSOnToHTML = function (json, theme) {
+export const convertJSOnToHTML = function (json) {
     var html = '';
     json.blocks.forEach(function (block) {
         switch (block.type) {
             case 'header':
-                html += `<h${block.data.level} class="${theme.article["h" + block.data.level]}">${block.data.text}</h${block.data.level}>`;
+                html += `<h${block.data.level}>${block.data.text}</h${block.data.level}>`;
                 break;
             case 'paragraph':
-                html += `<p class="${theme.article.paragraph}">${block.data.text}</p>`;
+                html += `<p>${block.data.text}</p>`;
                 break;
             case 'delimiter':
-                html += `<hr class="${theme.article.delimiter}"/>`;
+                html += `<hr/>`;
                 break;
             case 'image':
                 html += `<img class="img-fluid" src="${block.data.url}" title="${block.data.caption}" /><br /><em>${block.data.caption}</em>`;

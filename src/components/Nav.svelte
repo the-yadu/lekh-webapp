@@ -1,6 +1,6 @@
 <script>
   import { slide } from "svelte/transition";
-  import { userStore } from "../stores";
+  import { userStore, themeStore } from "../stores";
   let menuOpen = false;
 </script>
 
@@ -25,21 +25,21 @@
   }
 </style>
 
-<div class="bg-gray-100 ">
-  <div class="container flex items-center h-4 p-8 px-10 mx-auto">
+<div class={$themeStore.bgColor}>
+  <div class="container flex items-center h-4 px-4 py-8 mx-auto">
 
     {#if !menuOpen}
       <div
         class="mr-4 menu-icon"
         class:hidden={menuOpen}
         on:click={() => (menuOpen = !menuOpen)}>
-        <span class="bg-gray-900 menu-icon__line menu-icon__line-left" />
-        <span class="bg-gray-900 menu-icon__line" />
-        <span class="bg-gray-900 menu-icon__line menu-icon__line-right" />
+        <span class={`bg-gray-900 menu-icon__line menu-icon__line-left`} />
+        <span class={`bg-gray-900 menu-icon__line`} />
+        <span class={`bg-gray-900 menu-icon__line menu-icon__line-right`} />
       </div>
     {:else}
       <div
-        class="flex-1 bg-gray-100"
+        class={`flex-1 ${$themeStore.bgColor}`}
         class:hidden={!menuOpen}
         on:click={() => (menuOpen = !menuOpen)}>
 

@@ -1,23 +1,22 @@
 <script context="module">
-  import { convertJSOnToHTML, api, theme } from "../../../helpers";
+  import { convertJSOnToHTML, api } from "../../../helpers";
+  import { themeStore } from "../../../stores";
   export async function preload({ params, query }) {
     // the `slug` parameter is available because
     // this file is called [slug].svelte
     const { data } = await api.get(`articles?short_id=${params.short_id}`);
 
-    const html = convertJSOnToHTML(data[0].json_data, theme);
+    const html = convertJSOnToHTML(data[0].json_data);
 
     return {
       post: { title: data[0].title, html },
-      title: data.title,
-      theme: theme
+      title: data.title
     };
   }
 </script>
 
 <script>
   export let post;
-  export let theme;
 </script>
 
 <style>
@@ -29,13 +28,12 @@
 <svelte:head>
   <title>{post.title}</title>
 </svelte:head>
-<div class={theme.page}>
-  <div class={theme.container}>
-    <h1 class={theme.title}>{post.title}</h1>
 
-    <div class={theme.article}>
-      {@html post.html}
-    </div>
+<div class={`container mx-auto p-4 ${$themeStore.pageWidth}`}>
+  <h1>{post.title}</h1>
 
+  <div>
+    {@html post.html}
   </div>
+
 </div>
