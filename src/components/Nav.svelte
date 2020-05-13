@@ -1,7 +1,7 @@
 <script>
   import { slide } from "svelte/transition";
   import { userStore } from "../stores";
-  let menuOpen = true;
+  let menuOpen = false;
 </script>
 
 <style>
