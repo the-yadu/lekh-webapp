@@ -59,7 +59,7 @@
         <a
           class="px-4 py-2 hover:bg-white hover:shadow "
           href={`/u/${$userStore.id}`}>
-          {$userStore.username}!
+          My Profile
         </a>
       {/if}
       <button

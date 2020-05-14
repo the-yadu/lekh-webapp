@@ -1,32 +1,47 @@
 <script context="module">
-  import { api, theme } from "../../../helpers";
-  import { userStore } from "../../../stores";
+  import { api } from "../../../helpers";
+  import { userStore, themeStore } from "../../../stores";
+  import { goto } from "@sapper/app";
   export async function preload({ params, query }) {
     const { data } = await api.get("/articles/?short_id=" + params.short_id);
-    return { post: data[0] };
+    return { article: data[0] };
   }
 </script>
 
 <script>
   import { onMount } from "svelte";
-  export let post;
-  let saveData;
+  export let article;
+  let editor;
+  let savedStatus = false;
+
+  async function publishIt() {
+    if (!article.title || article.title === "") {
+      alert("Oops! Title is missing.");
+    } else {
+      let { data } = await api.put("articles/" + article._id, {
+        status: "published"
+      });
+      goto("/a/" + article.short_id);
+    }
+  }
+  async function saveData() {
+    try {
+      savedStatus = "Saving...";
+      const outputData = await editor.save();
+
+      await api.put("articles/" + article._id, {
+        title: article.title,
+        json_data: outputData,
+        author: $userStore.id
+      });
+      savedStatus = "Saved";
+    } catch (error) {
+      savedStatus = "Error in saviing!";
+      console.log(error);
+    }
+  }
   onMount(() => {
-    saveData = () => {
-      editor
-        .save()
-        .then(outputData => {
-          api.put("articles/" + post._id, {
-            title: post.title,
-            json_data: outputData,
-            author: $userStore.id
-          });
-        })
-        .catch(error => {
-          console.log("Saving failed: ", error);
-        });
-    };
-    const editor = new EditorJS({
+    editor = new EditorJS({
       // autofocus: true,
       onChange: saveData,
       tools: {
@@ -46,27 +61,30 @@
         },
         list: List
       },
-      ...(post.json_data && { data: post.json_data })
+      ...(article.json_data && { data: article.json_data })
     });
   });
 </script>
 
-<style>
-  .ce-block__content {
-    max-width: inherit;
-  }
-</style>
-
 <svelte:head>
-  <!-- <title>{post.title}</title> -->
+  <!-- <title>{article.title}</title> -->
 </svelte:head>
 <div class="container p-4 mx-auto">
+  {#if savedStatus}
+    <p class={`text-sm text-right italic text-gray-500`}>{savedStatus}</p>
+  {/if}
   <input
-    class={'bg-transparent text-6xl w-full outline-none'}
+    class={'bg-transparent text-4xl w-full outline-none'}
     contentEditable="true"
     placeholder="Title..."
     onblur={saveData}
-    bind:value={post.title} />
+    bind:value={article.title} />
   <div id="editorjs" />
+  {#if article.status !== 'published'}
+    <button class="btn btn-primary" on:click={publishIt}>Publish</button>
+  {/if}
+  <button class="btn btn-secondry" on:click={saveData}>
+    {#if savedStatus === 'Saving...'}{savedStatus}{:else}Save{/if}
+  </button>
 
 </div>

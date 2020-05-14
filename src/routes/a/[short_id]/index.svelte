@@ -19,12 +19,6 @@
   export let post;
 </script>
 
-<style>
-  .ce-block__content {
-    max-width: inherit;
-  }
-</style>
-
 <svelte:head>
   <title>{post.title}</title>
 </svelte:head>

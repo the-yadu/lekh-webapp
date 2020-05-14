@@ -8,5 +8,3 @@
     this.redirect(301, "/a/" + data.short_id + "/edit?new=true");
   }
 </script>
-
-hello

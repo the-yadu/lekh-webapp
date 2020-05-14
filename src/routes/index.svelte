@@ -3,7 +3,13 @@
   import { themeStore } from "../stores/theme";
   export async function preload() {
     try {
-      const { data } = await api.get("/articles?_limit=3&_sort=createdAt:DESC");
+      const { data } = await api.get("/articles", {
+        params: {
+          status: "published",
+          _limit: "10",
+          _sort: "createdAt:DESC"
+        }
+      });
       return { articles: data };
     } catch (error) {
       return { articles: null };
@@ -36,7 +42,7 @@
 <!-- Sample articles to begin reading -->
 {#if articles}
   <div class="p-4 bg-gray-100 ">
-    <h2 class="container mx-auto text-4xl ">Just something to start reading</h2>
+    <!-- <h2 class="container mx-auto text-4xl ">Just something to start reading</h2> -->
     <div class={`container mx-auto text-2xl ${$themeStore.textColor}`}>
       {#each articles as article}
         <a href={`/a/${article.short_id}`} class="block underline ">

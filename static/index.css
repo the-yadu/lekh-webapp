@@ -578,6 +578,16 @@ video {
   height: auto;
 }
 
+*{
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+
+.ce-block__content {
+  max-width: inherit;
+  max-width: none;
+}
+
 h1{
   font-size: 1.875rem
 }

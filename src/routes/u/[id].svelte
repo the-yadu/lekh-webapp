@@ -1,6 +1,6 @@
 <script>
   import { api } from "../../helpers";
-  import { userStore } from "../../stores";
+  import { userStore, themeStore } from "../../stores";
 
   // retriving the drafts
   let drafts = [];
@@ -29,34 +29,47 @@
 
 <div class="container mx-auto">
   {#if $userStore}
-    <h1>Welcome {$userStore.username}</h1>
-    <a class="" href="/a/new">
-      <i class="icofont-pencil-alt-1" />
-      Write a new article
-    </a>
-    <br />
-    <br />
-    <br />
+    <h1 class="mb-2">
+      <i class="icofont-ui-user" />
+      Welcome {$userStore.username}
+    </h1>
+    <hr />
+    <h2>Profile</h2>
+    <div
+      class={`p-4 m-2 text-lg ${$themeStore.sectionBgColor} ${$themeStore.sectionTextColor} border rounded`}>
+      <a class="" href="/a/new">
+        <i class="icofont-pencil-alt-1" />
+        Write a new article
+      </a>
+    </div>
+    <hr />
+    <h2>My articles</h2>
     <div class="flex">
-      <div class="flex-1 p-4 m-4 text-lg bg-gray-200 border rounded">
+      <div
+        class={`p-4 m-2 text-lg w-1/2 md:w-full ${$themeStore.sectionBgColor} ${$themeStore.sectionTextColor} border rounded`}>
         Drafts
-        <ol>
+        <ol class="ml-4 list-decimal">
           {#each drafts as draft}
-            <a href={`/a/${draft.short_id}/edit`}>
-              <i class="icofont-pencil-alt-1" />
-              {draft.title}
-            </a>
+            <li>
+              <a href={`/a/${draft.short_id}/edit`}>
+                <i class="icofont-pencil-alt-1" />
+                {draft.title}
+              </a>
+            </li>
           {/each}
         </ol>
       </div>
-      <div class="flex-1 p-4 m-4 text-lg bg-gray-200 border rounded">
+      <div
+        class={`p-4 m-2 text-lg w-1/2 md:w-full ${$themeStore.sectionBgColor} ${$themeStore.sectionTextColor} border rounded`}>
         Published
-        <ol>
+        <ol class="ml-4 list-decimal">
           {#each publishedArticles as article}
-            <a href={`/a/${article.short_id}/edit`}>
-              <i class="icofont-pencil-alt-1" />
-              {article.title}
-            </a>
+            <li>
+              <a href={`/a/${article.short_id}/edit`}>
+                <i class="icofont-pencil-alt-1" />
+                {article.title}
+              </a>
+            </li>
           {/each}
         </ol>
       </div>
