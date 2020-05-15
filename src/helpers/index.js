@@ -5,19 +5,19 @@ export const convertJSOnToHTML = function (json) {
     json.blocks.forEach(function (block) {
         switch (block.type) {
             case 'header':
-                html += `<h${block.data.level}>${block.data.text}</h${block.data.level}>`;
+                html += `<h${block.data.level} class="my-8">${block.data.text}</h${block.data.level}>`;
                 break;
             case 'paragraph':
-                html += `<p>${block.data.text}</p>`;
+                html += `<p class="my-8">${block.data.text}</p>`;
                 break;
             case 'delimiter':
                 html += `<hr/>`;
                 break;
             case 'image':
-                html += `<img class="img-fluid" src="${block.data.url}" title="${block.data.caption}" /><br /><em>${block.data.caption}</em>`;
+                html += `<img class="img-fluid" src="${block.data.file.url}" title="${block.data.caption}" /><div class="text-center w-full my-8 italics">${block.data.caption}</div>`;
                 break;
             case 'list':
-                html += '<ul>';
+                html += '<ul class="my-8">';
                 block.data.items.forEach(function (li) {
                     html += `<li>${li}</li>`;
                 });

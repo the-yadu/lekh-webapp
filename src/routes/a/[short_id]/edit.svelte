@@ -45,7 +45,41 @@
       // autofocus: true,
       onChange: saveData,
       tools: {
-        image: SimpleImage,
+        image: {
+          class: ImageTool,
+          config: {
+            uploader: {
+              /**
+               * Upload file to the server and return an uploaded image data
+               * @param {File} file - file selected from the device or pasted by drag-n-drop
+               * @return {Promise.<{success, file: {url}}>}
+               */
+              async uploadByFile(file) {
+                console.log("lol");
+                // your own uploading logic here
+                let formData = new FormData();
+                formData.append("files", file);
+
+                const { data } = await api.post("upload", formData, {
+                  headers: { "Content-Type": "multipart/form-data" }
+                });
+                return {
+                  success: 1,
+                  file: { url: data[0].url }
+                };
+              },
+
+              /**
+               * Send URL-string to the server. Backend should load image by this URL and return an uploaded image data
+               * @param {string} url - pasted image URL
+               * @return {Promise.<{success, file: {url}}>}
+               */
+              async uploadByUrl(url) {
+                return { success: 1, file: { url } };
+              }
+            }
+          }
+        },
         paragraph: {
           config: {
             placeholder: "Tell your story..."
@@ -54,7 +88,6 @@
         header: {
           class: Header,
           config: {
-            placeholder: "Enter a header",
             levels: [1, 2, 3],
             defaultLevel: 1
           }

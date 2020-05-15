@@ -8,26 +8,27 @@
 
     const html = convertJSOnToHTML(data[0].json_data);
 
+    console.log(data[0].json_data.blocks[5]);
     return {
-      post: { title: data[0].title, html },
+      article: { title: data[0].title, html },
       title: data.title
     };
   }
 </script>
 
 <script>
-  export let post;
+  export let article;
 </script>
 
 <svelte:head>
-  <title>{post.title}</title>
+  <title>{article.title}</title>
 </svelte:head>
 
 <div class={`container mx-auto p-4 ${$themeStore.pageWidth}`}>
-  <h1>{post.title}</h1>
+  <h1 class="mb-4 text-5xl">{article.title}</h1>
 
   <div>
-    {@html post.html}
+    {@html article.html}
   </div>
 
 </div>

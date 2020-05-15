@@ -6,12 +6,13 @@
       const { data } = await api.get("/articles", {
         params: {
           status: "published",
-          _limit: "10",
+          _limit: 10,
           _sort: "createdAt:DESC"
         }
       });
       return { articles: data };
     } catch (error) {
+      console.log(error);
       return { articles: null };
     }
   }
