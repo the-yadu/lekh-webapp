@@ -55,7 +55,6 @@
                * @return {Promise.<{success, file: {url}}>}
                */
               async uploadByFile(file) {
-                console.log("lol");
                 // your own uploading logic here
                 let formData = new FormData();
                 formData.append("files", file);

@@ -8,7 +8,6 @@
 
     const html = convertJSOnToHTML(data[0].json_data);
 
-    console.log(data[0].json_data.blocks[5]);
     return {
       article: { title: data[0].title, html },
       title: data.title
