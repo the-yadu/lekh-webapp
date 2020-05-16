@@ -23,6 +23,8 @@
       })
       .catch(error => {
         // Handle error.
+        let errorMessage = get(error, "response.data.message[0].messages[0]");
+        alert(errorMessage.message);
         console.log("An error occurred:", error);
       });
   }

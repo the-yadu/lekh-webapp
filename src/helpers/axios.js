@@ -14,7 +14,7 @@ userStore.subscribe(val => {
     if (val && process.browser) {
         token = localStorage.getItem('jwt');
         if (token) {
-            api.defaults.headers.common['Authorization'] = token;
+            api.defaults.headers.common['Authorization'] = "Bearer " + token;
         }
     }
 })
