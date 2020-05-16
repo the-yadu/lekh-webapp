@@ -3,10 +3,6 @@
     -webkit-overflow-scrolling: touch;
     box-sizing: border-box;
 }
-.ce-block__content {
-    max-width: inherit;
-    max-width: none;
-  }
 h1{
     @apply text-3xl
 }

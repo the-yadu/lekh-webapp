@@ -101,7 +101,7 @@
 <svelte:head>
   <!-- <title>{article.title}</title> -->
 </svelte:head>
-<div class="container p-4 mx-auto">
+<div class="container max-w-3xl p-4 mx-auto">
   {#if savedStatus}
     <p class={`text-sm text-right italic text-gray-500`}>{savedStatus}</p>
   {/if}
