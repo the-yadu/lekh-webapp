@@ -130,7 +130,7 @@
     <button class="btn btn-primary" on:click={publishIt}>Publish</button>
   {/if}
   <button class="btn btn-secondry" on:click={saveData}>
-    {#if savedStatus === 'Saving...'}{savedStatus}{:else}Save{/if}
+    {#if savedStatus === 'Saving...'}{savedStatus}{:else}Save Draft{/if}
   </button>
 
 </div>
