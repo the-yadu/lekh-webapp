@@ -86,6 +86,7 @@
         },
         header: {
           class: Header,
+          shortcut: "CMD+SHIFT+H",
           config: {
             levels: [2, 3],
             defaultLevel: 2
