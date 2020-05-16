@@ -583,6 +583,11 @@ video {
   box-sizing: border-box;
 }
 
+.ce-block__content {
+  max-width: inherit;
+  max-width: none;
+}
+
 h1{
   font-size: 3rem
 }
