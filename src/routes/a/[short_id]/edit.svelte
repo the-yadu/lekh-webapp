@@ -13,6 +13,18 @@
   export let article;
   let editor;
   let savedStatus = false;
+  userStore.subscribe(val => {
+    console.log(val, article.author.id, val.id);
+    if (val) {
+      if (article.author.id !== val.id) {
+        alert("This article does not belongs to you");
+        goto("/");
+      }
+    } else {
+      alert("You dont seem to be logged in");
+      goto("/auth/signin");
+    }
+  });
 
   async function publishIt() {
     if (!article.title || article.title === "") {
