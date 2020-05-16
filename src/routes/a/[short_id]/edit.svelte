@@ -47,6 +47,7 @@
       tools: {
         image: {
           class: ImageTool,
+          shortcut: "CMD+SHIFT+I",
           config: {
             uploader: {
               /**
