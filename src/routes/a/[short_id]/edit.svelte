@@ -87,8 +87,8 @@
         header: {
           class: Header,
           config: {
-            levels: [1, 2, 3],
-            defaultLevel: 1
+            levels: [2, 3],
+            defaultLevel: 2
           }
         },
         list: List
@@ -106,7 +106,7 @@
     <p class={`text-sm text-right italic text-gray-500`}>{savedStatus}</p>
   {/if}
   <input
-    class={'bg-transparent text-4xl w-full outline-none'}
+    class={'bg-transparent text-5xl w-full outline-none mb-8'}
     contentEditable="true"
     placeholder="Title..."
     onblur={saveData}

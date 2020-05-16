@@ -34,7 +34,7 @@
       localStorage.setItem("user", JSON.stringify(response.data.user));
       localStorage.setItem("jwt", response.data.jwt);
       userStore.update(val => (val = response.data.user));
-      goto("/u/" + response.data.user.id);
+      goto("/u/me");
     } else {
       alert("Password didnt match");
     }

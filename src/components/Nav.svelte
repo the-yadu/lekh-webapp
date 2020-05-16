@@ -56,9 +56,7 @@
       </div>
 
       {#if $userStore}
-        <a
-          class="px-4 py-2 hover:bg-white hover:shadow "
-          href={`/u/${$userStore.id}`}>
+        <a class="px-4 py-2 hover:bg-white hover:shadow " href={`/u/me`}>
           My Profile
         </a>
       {/if}
