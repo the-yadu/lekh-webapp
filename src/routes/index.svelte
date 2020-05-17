@@ -25,6 +25,13 @@
 
 <svelte:head>
   <title>LEKH: articles without distraction</title>
+  <meta
+    name="description"
+    content={'A blog focused on reading and writing without any distraction'} />
+  <meta name="keywords" content="blog, minimal blog, content writing" />
+  <meta name="robots" content="index, follow" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="language" content="English" />
 </svelte:head>
 
 <div

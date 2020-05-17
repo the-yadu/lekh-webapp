@@ -1,7 +1,9 @@
 <script context="module">
+  import { goto } from "@sapper/app";
+
   import { api } from "../../../helpers";
   import { userStore, themeStore } from "../../../stores";
-  import { goto } from "@sapper/app";
+
   export async function preload({ params, query }) {
     const { data } = await api.get("/articles/?short_id=" + params.short_id);
     return { article: data[0] };
@@ -114,6 +116,18 @@
 
 <svelte:head>
   <!-- <title>{article.title}</title> -->
+  <script src="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@latest">
+
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@editorjs/header@latest">
+
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@editorjs/list@latest">
+
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@editorjs/image@latest">
+
+  </script>
 </svelte:head>
 <div class="container max-w-3xl p-4 mx-auto">
   {#if savedStatus}
