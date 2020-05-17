@@ -1,5 +1,6 @@
 <script context="module">
   import { goto } from "@sapper/app";
+  import get from "lodash/get";
 
   import { api } from "../../../helpers";
   import { userStore, themeStore } from "../../../stores";
@@ -34,7 +35,7 @@
       await api.put("articles/" + article._id, {
         title: article.title,
         json_data: outputData,
-        author: $userStore.id
+        author: $userStore._id
       });
       savedStatus = "Saved";
     } catch (error) {
@@ -45,16 +46,21 @@
   onMount(() => {
     userStore.subscribe(val => {
       if (val) {
-        if (article.author.id !== val.id) {
+        if (get(article, "author._id") !== get(val, "_id")) {
           alert("This article does not belongs to you");
           goto("/");
         }
       } else {
-        alert("You dont seem to be logged in");
+        alert(
+          "Looks like you have been logged out, No problem, just log back in :)"
+        );
         goto("/auth/signin");
       }
     });
+  });
 
+  function initEditorJs() {
+    console.log("last line loaded");
     editor = new EditorJS({
       // autofocus: true,
       onChange: saveData,
@@ -111,12 +117,14 @@
       },
       ...(article.json_data && { data: article.json_data })
     });
-  });
+  }
 </script>
 
 <svelte:head>
-  <!-- <title>{article.title}</title> -->
-  <script src="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@latest">
+  <title>"New article"</title>
+  <script
+    src="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@latest"
+    on:load={initEditorJs}>
 
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@editorjs/header@latest">
@@ -129,6 +137,7 @@
 
   </script>
 </svelte:head>
+
 <div class="container max-w-3xl p-4 mx-auto">
   {#if savedStatus}
     <p class={`text-sm text-right italic text-gray-500`}>{savedStatus}</p>

@@ -12,7 +12,7 @@
       article: {
         title: get(data, "[0].title"),
         html,
-        author: get(data, "[0].author.username")
+        author: get(data, "[0].author")
       },
       title: data.title
     };
@@ -21,6 +21,7 @@
 
 <script>
   export let article;
+  console.log(article);
 </script>
 
 <svelte:head>
@@ -38,7 +39,7 @@
 
 <div class={`container max-w-3xl mx-auto p-4 ${$themeStore.pageWidth}`}>
   <h1 class="mb-4 text-5xl">{article.title}</h1>
-
+  <em class="text-gray-500">-- by {article.author.name}</em>
   <article>
     {@html article.html}
   </article>

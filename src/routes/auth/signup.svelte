@@ -5,16 +5,18 @@
   import { goto } from "@sapper/app";
   let user = {
     name: "",
+    username: "",
     email: "",
     password: "",
     repeatPassword: ""
   };
   // your script goes here
   async function signup() {
-    if (user.password === user.repeatPassword) {
+    if (user.name && user.password === user.repeatPassword) {
       let response = await api
         .post("/auth/local/register", {
           name: user.name,
+          username: user.username,
           email: user.email,
           password: user.password
         })
@@ -40,7 +42,7 @@
       userStore.update(val => (val = response.data.user));
       goto("/u/me");
     } else {
-      alert("Password didnt match");
+      alert("May be Password didnt match or your left 1 of the field empty");
     }
   }
 </script>
@@ -51,9 +53,14 @@
   <div class="grid grid-cols-2 gap-3 mt-20">
     <input
       type="text"
-      class="col-span-2 p-2 border border-b rounded "
+      class="p-2 border border-b rounded "
       placeholder="* Name"
       bind:value={user.name} />
+    <input
+      type="text"
+      class="p-2 border border-b rounded "
+      placeholder="* Username"
+      bind:value={user.username} />
     <input
       type="text"
       class="col-span-2 p-2 border border-b rounded "

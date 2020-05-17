@@ -42,7 +42,7 @@
     <h2>Profile</h2>
     <div
       class={`p-4 m-2 text-lg ${$themeStore.sectionBgColor} ${$themeStore.sectionTextColor} border rounded`}>
-      <a class="" href="/a/new">
+      <a class="" href={`/a/new?author=${$userStore.id}`}>
         <i class="icofont-pencil-alt-1" />
         Write a new article
       </a>

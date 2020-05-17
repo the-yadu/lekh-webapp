@@ -47,7 +47,9 @@
     kind.
   </p>
   {#if $userStore}
-    <a href="/a/new" class="btn btn-primary">Write your article</a>
+    <a href={`/a/new?author=${$userStore.id}`} class="btn btn-primary">
+      Write your article
+    </a>
   {:else}
     <h6>
       <a href="/auth/signin" class="my-8 btn btn-primary">
