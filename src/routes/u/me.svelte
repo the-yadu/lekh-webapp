@@ -21,6 +21,11 @@
       getArticles("published");
     }
   });
+
+  function signout() {
+    localStorage.clear();
+    document.location = "/";
+  }
 </script>
 
 <style>
@@ -75,6 +80,7 @@
       </div>
 
     </div>
+    <button class="btn btn-primary" on:click={signout}>Signout / Logout</button>
   {:else}
     <h1>You are signed out...</h1>
     <a class="" href="/auth/signup">

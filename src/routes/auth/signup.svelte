@@ -4,7 +4,7 @@
   import get from "lodash/get";
   import { goto } from "@sapper/app";
   let user = {
-    username: "",
+    name: "",
     email: "",
     password: "",
     repeatPassword: ""
@@ -14,19 +14,23 @@
     if (user.password === user.repeatPassword) {
       let response = await api
         .post("/auth/local/register", {
-          username: user.username,
+          name: user.name,
           email: user.email,
           password: user.password
         })
         .catch(error => {
           let errorMessage = get(error, "response.data.message[0].messages[0]");
-          if (errorMessage.id === "Auth.form.error.email.taken") {
-            alert(
-              "You are already our user, Please use signin/login to proceed"
-            );
-            goto("/auth/signin");
+          if (errorMessage) {
+            if (get(errorMessage, "id") === "Auth.form.error.email.taken") {
+              alert(
+                "You are already our user, Please use signin/login to proceed"
+              );
+              goto("/auth/signin");
+            } else {
+              alert(errorMessage.message);
+            }
           } else {
-            alert(errorMessage.message);
+            alert("Something went wrong");
           }
         });
 
@@ -41,37 +45,35 @@
   }
 </script>
 
-<style>
-  /* your styles go here */
-</style>
-
 <div class="container max-w-md mx-auto text-center">
   <h1 class="text-6xl">Signup</h1>
   <hr />
-  <input
-    type="text"
-    class="w-64 p-2 m-2 mt-20 border border-b rounded"
-    placeholder="Username"
-    bind:value={user.username} />
-  <input
-    type="text"
-    class="w-64 p-2 m-2 border border-b rounded"
-    placeholder="Email"
-    bind:value={user.email} />
-  <input
-    type="password"
-    class="w-64 p-2 m-2 border border-b rounded"
-    placeholder="Passsword"
-    bind:value={user.password} />
-  <input
-    type="password"
-    class="w-64 p-2 m-2 border border-b rounded"
-    placeholder="Repeat password"
-    bind:value={user.repeatPassword} />
+  <div class="grid grid-cols-2 gap-3 mt-20">
+    <input
+      type="text"
+      class="col-span-2 p-2 border border-b rounded "
+      placeholder="* Name"
+      bind:value={user.name} />
+    <input
+      type="text"
+      class="col-span-2 p-2 border border-b rounded "
+      placeholder="* Email"
+      bind:value={user.email} />
+    <input
+      type="password"
+      class="p-2 border border-b rounded "
+      placeholder="* Passsword"
+      bind:value={user.password} />
+    <input
+      type="password"
+      class="p-2 border border-b rounded "
+      placeholder="* Repeat password"
+      bind:value={user.repeatPassword} />
+  </div>
+  <p class="p-2 text-left text-gray-500 ">* is mandatory</p>
+  <button class="w-full m-2 btn btn-primary" on:click={signup}>Signup</button>
   <br />
-  <button class="w-64 mb-2 btn btn-primary" on:click={signup}>Signup</button>
-  <br />
-  <button class="w-64 mb-2 btn btn-secondary" on:click={() => goto('/')}>
+  <button class="w-full m-2 btn btn-secondary" on:click={() => goto('/')}>
     Cancel
   </button>
 </div>
