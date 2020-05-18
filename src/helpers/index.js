@@ -1,7 +1,7 @@
 export * from './axios';
 export * from './theme';
 export const convertJSOnToHTML = function (json) {
-    var html = '';
+    let html = '';
     json.blocks.forEach(function (block) {
         switch (block.type) {
             case 'header':
@@ -13,8 +13,14 @@ export const convertJSOnToHTML = function (json) {
             case 'delimiter':
                 html += `<hr/>`;
                 break;
+            case 'code':
+                html += `<pre class="my-8"><code>${block.data.code}</code></pre>`;
+                break;
             case 'image':
                 html += `<img class="img-fluid" src="${block.data.file.url}" title="${block.data.caption}" /><div class="text-center w-full my-8 italics">${block.data.caption}</div>`;
+                break;
+            case 'embed':
+                html += `<iframe class='my-8' height='${block.data.height}' src='${block.data.embed} 'scrolling='no' frameborder='no' allowtransparency='true' allowfullscreen='true' style='width: 100%;'></iframe>`;
                 break;
             case 'list':
                 html += '<ul class="my-8">';
