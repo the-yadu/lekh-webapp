@@ -1,4 +1,5 @@
 <script context="module">
+    // TODO: install inline tooling and inline code, Its important
     import { goto } from "@sapper/app";
     import get from "lodash/get";
 
