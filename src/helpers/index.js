@@ -23,11 +23,12 @@ export const convertJSOnToHTML = function (json) {
                 html += `<iframe class='my-8' height='${block.data.height}' src='${block.data.embed} 'scrolling='no' frameborder='no' allowtransparency='true' allowfullscreen='true' style='width: 100%;'></iframe>`;
                 break;
             case 'list':
-                html += '<ul class="my-8">';
+                console.log(block.data);
+                html += `<${block.data.style.charAt(0)}l class="my-8 pl-8 ${block.data.style === 'ordered' ? 'list-decimal' : 'list-disc'}">`;
                 block.data.items.forEach(function (li) {
-                    html += `<li>${li}</li>`;
+                    html += `<li class="p-1">${li}</li>`;
                 });
-                html += '</ul>';
+                html += `</${block.data.style.charAt(0)}l>`;
                 break;
             default:
                 console.log('Unknown block type', block.type);
