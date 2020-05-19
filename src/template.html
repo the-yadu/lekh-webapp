@@ -8,15 +8,19 @@
 
 	%sapper.base%
 
-	<link rel="preload" as='manifest' href='manifest.json' crossorigin='use-credentials'>
-	<link rel="shortcut icon" type='image/svg' href='favicon.svg'>
-	<link rel="preload" as="style" href="/icofont/icofont.min.css">
+	<link rel="manifest" href='manifest.json' crossorigin='use-credentials'>
+	<link defer rel="shortcut icon" type='image/svg' href='favicon.svg'>
+	<link defer href="/icofont/icofont.min.css">
 
 	<!-- Sapper generates a <style> tag containing critical CSS
 	     for the current page. CSS for the rest of the app is
 	     lazily loaded when it precaches secondary pages -->
 	%sapper.styles%
-	<link rel="stylesheet" href="index.css" />
+
+	<link rel="preload" href="index.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<noscript>
+		<link defer rel="stylesheet" href="index.css"></noscript>
+
 
 	<!-- This contains the contents of the <svelte:head> component, if
 	     the current page has one -->
