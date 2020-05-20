@@ -20,9 +20,10 @@
 	     lazily loaded when it precaches secondary pages -->
 	%sapper.styles%
 
-	<link rel="preload" href="index.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-	<noscript>
-		<link defer rel="stylesheet" href="index.css"></noscript>
+	<!-- <link rel="preload" href="index.css" as="style" onload="this.onload=null;this.rel='stylesheet'"> -->
+	<!-- <noscript> -->
+	<link defer rel="stylesheet" href="index.css">
+	<!-- </noscript> -->
 
 
 	<!-- This contains the contents of the <svelte:head> component, if
