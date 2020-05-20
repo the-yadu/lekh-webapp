@@ -1,5 +1,4 @@
 <script context="module">
-    // TODO: install inline tooling and inline code, Its important
     import { goto } from "@sapper/app";
     import get from "lodash/get";
 
@@ -53,6 +52,8 @@
                 if (get(article, "author._id") !== get(val, "_id")) {
                     alert("This article does not belongs to you");
                     goto("/");
+                } else {
+                    initEditorJs();
                 }
             } else {
                 alert("Looks like you have been logged out, No problem, just log back in :)");
@@ -66,6 +67,10 @@
             // autofocus: true,
             onChange: saveData,
             tools: {
+                inlineCode: {
+                    class: InlineCode,
+                    shortcut: "CMD+SHIFT+M"
+                },
                 code: CodeTool,
                 embed: {
                     class: Embed,
@@ -131,29 +136,7 @@
 
 <svelte:head>
     <title>"New article"</title>
-    <script src="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@latest" on:load={initEditorJs}>
-
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/@editorjs/header@latest">
-
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/@editorjs/list@latest">
-
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/@editorjs/image@latest">
-
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/@editorjs/code@latest">
-
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/@editorjs/embed@latest">
-
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/@editorjs/code@latest">
-
-    </script>
 </svelte:head>
-
 <div class="container max-w-3xl p-4 mx-auto">
     {#if savedStatus}
         <p class={`text-sm text-right italic text-gray-500`}>{savedStatus}</p>
@@ -166,10 +149,18 @@
         bind:value={article.title} />
     <div id="editorjs" />
     {#if article.status !== 'published'}
-        <button class="btn btn-primary" on:click={publishIt}>Publish</button>
+        <button class="btn btn-primary" on:click={publishIt}>
+            <i class="icofont-learn" />
+            Publish
+        </button>
     {/if}
     <button class="btn btn-secondry" on:click={saveData}>
+        <i class="icofont-save" />
         {#if savedStatus === 'Saving...'}{savedStatus}{:else}Save Draft{/if}
     </button>
+    <a class="btn btn-secondry" target="_blanc" href={`/a/${article.short_id}`}>
+        <i class="icofont-play" />
+        Preview
+    </a>
 
 </div>
