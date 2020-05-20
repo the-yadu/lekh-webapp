@@ -71,6 +71,19 @@
                     class: InlineCode,
                     shortcut: "CMD+SHIFT+M"
                 },
+                quote: {
+                    class: Quote,
+                    inlineToolbar: true,
+                    shortcut: "CMD+SHIFT+O",
+                    config: {
+                        quotePlaceholder: "Enter a quote",
+                        captionPlaceholder: "Quote's author"
+                    }
+                },
+                Marker: {
+                    class: Marker,
+                    shortcut: "CMD+SHIFT+M"
+                },
                 code: CodeTool,
                 embed: {
                     class: Embed,
