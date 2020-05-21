@@ -36,7 +36,7 @@
     {#if $userStore}
         <h1 class="mb-2">
             <i class="icofont-ui-user" />
-            Welcome {$userStore.username}
+            Welcome {$userStore.name}
         </h1>
         <hr />
         <h2>Profile</h2>
