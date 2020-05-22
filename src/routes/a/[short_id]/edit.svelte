@@ -171,7 +171,7 @@
         <i class="icofont-save" />
         {#if savedStatus === 'Saving...'}{savedStatus}{:else}Save Draft{/if}
     </button>
-    <a class="btn btn-secondry" target="_blanc" href={`/a/${article.short_id}`}>
+    <a rel="prefetch" class="btn btn-secondry" target="_blanc" href={`/a/${article.short_id}`}>
         <i class="icofont-play" />
         Preview
     </a>

@@ -41,7 +41,7 @@
         <hr />
         <h2>Profile</h2>
         <div class={`p-4 m-2 text-lg ${$themeStore.sectionBgColor} ${$themeStore.sectionTextColor} border rounded`}>
-            <a class="" href={`/a/new?author=${$userStore.id}`}>
+            <a rel="prefetch" class="" href={`/a/new?author=${$userStore.id}`}>
                 <i class="icofont-pencil-alt-1" />
                 Write a new article
             </a>
@@ -54,7 +54,7 @@
                 <ol class="ml-4 list-decimal">
                     {#each drafts as draft}
                         <li>
-                            <a href={`/a/${draft.short_id}/edit`}>
+                            <a rel="prefetch" href={`/a/${draft.short_id}/edit`}>
                                 <i class="icofont-pencil-alt-1" />
                                 {draft.title}
                             </a>
@@ -67,7 +67,7 @@
                 <ol class="ml-4 list-decimal">
                     {#each publishedArticles as article}
                         <li>
-                            <a href={`/a/${article.short_id}/edit`}>
+                            <a rel="prefetch" href={`/a/${article.short_id}/edit`}>
                                 <i class="icofont-pencil-alt-1" />
                                 {article.title}
                             </a>
@@ -80,7 +80,7 @@
         <button class="btn btn-primary" on:click={signout}>Signout / Logout</button>
     {:else}
         <h1>You are signed out...</h1>
-        <a class="" href="/auth/signup">
+        <a rel="prefetch" class="" href="/auth/signup">
             <i class="icofont-pencil-alt-1" />
             Signup
         </a>

@@ -41,14 +41,14 @@
         A clean and and appealing blogging platform which focuses on reading and writing pleasure. No promotional content, no ads and no branding of any kind.
     </p>
     {#if $userStore}
-        <a href={`/a/new?author=${$userStore.id}`} class="btn btn-primary">Write your article</a>
+        <a rel="prefetch" href={`/a/new?author=${$userStore.id}`} class="btn btn-primary">Write your article</a>
     {:else}
         <h6>
-            <a href="/auth/signin" class="my-8 btn btn-primary">Login and continue writing your articles</a>
+            <a rel="prefetch" href="/auth/signin" class="my-8 btn btn-primary">Login and continue writing your articles</a>
         </h6>
         <div class="p-4">OR</div>
         <h6>
-            <a href="/auth/signup" class="my-8 btn btn-secondry">Sign up and Write your first article</a>
+            <a rel="prefetch" href="/auth/signup" class="my-8 btn btn-secondry">Sign up and Write your first article</a>
         </h6>
     {/if}
 </div>
