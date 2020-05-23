@@ -25,7 +25,7 @@
     }
 </style>
 
-<div class={$themeStore.bgColor}>
+<nav class={$themeStore.bgColor}>
     <div class="container flex items-center h-4 px-4 py-8 mx-auto">
 
         {#if !menuOpen}
@@ -48,7 +48,9 @@
             {#if $userStore}
                 <a rel="prefetch" class="px-4 py-2 hover:bg-white hover:shadow " href={`/u/me`}>My Profile</a>
             {/if}
+            <a class="px-4 py-2 hover:bg-white hover:shadow" href={`/feedback`}>Feedback</a>
+
             <button class="px-4 py-2 rounded shadow cursor-pointer" on:click={() => (menuOpen = !menuOpen)}>X</button>
         {/if}
     </div>
-</div>
+</nav>
