@@ -6,7 +6,7 @@
     /* your styles go here */
 </style>
 
-<form class="container p-8 mx-auto" action="/" method="POST" name="feedback" enctype="application/x-www-form-urlencoded" data-netlify="true">
+<form class="container p-8 mx-auto" action="/POST" name="feedback" data-netlify="true">
     <h1 class="text-6xl ">Feedback</h1>
     <h2 class="mb-8 text-4xl">We would love to hear your thought!</h2>
     <input class="w-full p-4 mb-8 bg-transparent border rounded-lg" type="text" name="name" placeholder="Your name" value={$userStore && $userStore.name} />
