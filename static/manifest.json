@@ -1,8 +1,9 @@
 {
-	"background_color": "#3e3e3e",
-	"theme_color": "#333333",
 	"name": "LEKH",
 	"short_name": "LEKH",
+	"description": "Articles without distractions",
+	"background_color": "#f7fafc",
+	"theme_color": "#f7fafc",
 	"display": "standalone",
 	"start_url": "/",
 	"icons": [
@@ -16,5 +17,13 @@
 			"sizes": "512x512",
 			"type": "image/png"
 		}
-	]
+	],
+	"related_applications": [
+		{
+			"platform": "play",
+			"id": "com.bngm.lekh",
+			"url": "https://play.google.com/store/apps/details?id=com.bngm.kwikstore"
+		}
+	],
+	"prefer_related_applications": true
 }

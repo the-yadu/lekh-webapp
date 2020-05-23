@@ -18,11 +18,12 @@
     "axios": "^0.19.2",
     "compression": "^1.7.1",
     "polka": "next",
-    "sapper-environment": "^1.0.1",
-    "sapper-google-analytics": "^1.0.1",
     "sirv": "^0.4.0"
   },
   "devDependencies": {
+    "sapper-environment": "^1.0.1",
+    "svelte-headroom": "^2.2.1",
+    "sapper-google-analytics": "^1.0.1",
     "@babel/core": "^7.0.0",
     "@babel/plugin-syntax-dynamic-import": "^7.0.0",
     "@babel/plugin-transform-runtime": "^7.0.0",

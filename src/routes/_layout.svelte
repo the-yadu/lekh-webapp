@@ -9,7 +9,7 @@
 
 <Nav {segment} />
 
-<main class={`min-h-screen ${$themeStore.bgColor} ${$themeStore.textColor}`}>
+<main class={`min-h-screen mt-10 ${$themeStore.bgColor} ${$themeStore.textColor}`}>
     <slot />
 </main>
 {#if process.env.SAPPER_APP_TRACKING_ID !== 'test'}

@@ -1,7 +1,7 @@
 <script>
+    import Headroom from "svelte-headroom";
     import { slide } from "svelte/transition";
     import { userStore, themeStore } from "../stores";
-    let menuOpen = false;
 </script>
 
 <style>
@@ -25,17 +25,18 @@
     }
 </style>
 
-<nav class={$themeStore.bgColor}>
-    <div class="container flex items-center h-4 px-4 py-8 mx-auto">
+<Headroom offset={50}>
 
-        {#if !menuOpen}
-            <div class="mr-4 menu-icon" class:hidden={menuOpen} on:click={() => (menuOpen = !menuOpen)}>
+    <nav class={$themeStore.bgColor}>
+        <div class="container flex items-center h-4 px-4 py-8 mx-auto">
+
+            <a class="mr-4 menu-icon" href="/">
                 <span class={`bg-gray-900 menu-icon__line menu-icon__line-left`} />
                 <span class={`bg-gray-900 menu-icon__line`} />
                 <span class={`bg-gray-900 menu-icon__line menu-icon__line-right`} />
-            </div>
-        {:else}
-            <div class={`flex-1 ${$themeStore.bgColor}`} class:hidden={!menuOpen} on:click={() => (menuOpen = !menuOpen)}>
+            </a>
+
+            <div class={`flex-1 ${$themeStore.bgColor}`}>
 
                 <a rel="prefetch" href="/" class="px-4 py-2 hover:bg-white hover:shadow">Home</a>
                 <a rel="prefetch" href="/about" class="px-4 py-2 hover:bg-white hover:shadow">About</a>
@@ -49,8 +50,6 @@
                 <a rel="prefetch" class="px-4 py-2 hover:bg-white hover:shadow " href={`/u/me`}>My Profile</a>
             {/if}
             <a class="px-4 py-2 hover:bg-white hover:shadow" href={`/feedback`}>Feedback</a>
-
-            <button class="px-4 py-2 rounded shadow cursor-pointer" on:click={() => (menuOpen = !menuOpen)}>X</button>
-        {/if}
-    </div>
-</nav>
+        </div>
+    </nav>
+</Headroom>
