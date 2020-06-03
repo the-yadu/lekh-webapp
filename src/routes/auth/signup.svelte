@@ -14,51 +14,35 @@
     async function signup() {
         try {
             if (user.name && user.password === user.repeatPassword) {
-                let response = await api
-                    .post("/auth/local/register", {
-                        name: user.name,
-                        username: user.username,
-                        email: user.email,
-                        password: user.password
-                    })
-                    .catch(error => {
-                        let errorMessage = get(error, "response.data.message[0].messages[0]");
-                        if (errorMessage) {
-                            if (get(errorMessage, "id") === "Auth.form.error.email.taken") {
-                                alert("You are already our user, Please use signin/login to proceed");
-                                goto("/auth/signin");
-                            } else {
-                                alert(errorMessage.message);
-                            }
-                        } else {
-                            alert("Something went wrong");
-                        }
-                    });
+                let response = await api.post("/auth/local/register", {
+                    name: user.name,
+                    username: user.username,
+                    email: user.email,
+                    password: user.password,
+                    name: user.name
+                });
 
-                // Update user Display name because it wont be created at the time of user creation : Strapi restriction
-                let { data: profile } = await api.put(
-                    "/users/" + response.data.user.id,
-                    {
-                        name: user.name
-                    },
-                    {
-                        headers: {
-                            Authorization: "Bearer " + response.data.jwt
-                        }
-                    }
-                );
                 // Handle success.
                 localStorage.setItem("jwt", response.data.jwt);
-                localStorage.setItem("user", JSON.stringify(profile));
-                userStore.update(val => (val = profile));
+                localStorage.setItem("user", JSON.stringify(response.data.user));
+                userStore.update(val => (val = response.data.user));
 
                 goto("/u/me");
             } else {
                 alert("May be Password didnt match or your left 1 of the field empty");
             }
         } catch (error) {
-            console.log(error);
-            alert("Oops! we got some error");
+            let errorMessage = get(error, "response.data.message[0].messages[0]");
+            if (errorMessage) {
+                if (get(errorMessage, "id") === "Auth.form.error.email.taken") {
+                    alert("You are already our user, Please use signin/login to proceed");
+                    goto("/auth/signin");
+                } else {
+                    alert(errorMessage.message);
+                }
+            } else {
+                alert("Something went wrong");
+            }
         }
     }
 </script>
