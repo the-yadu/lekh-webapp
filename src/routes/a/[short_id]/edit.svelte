@@ -18,6 +18,19 @@
     let savedStatus = false;
     let timer;
 
+    // TODO: Remove me once editorjs code fixes the issue of stripping the tags
+    function fixCodeBlocks(blocks) {
+        let codeBlockIndex = 0;
+        const els = document.getElementsByClassName("ce-code__textarea") || [];
+        blocks.map(x => {
+            if (x.type === "code") {
+                x.data.code = els[codeBlockIndex++].value;
+            }
+            return x;
+        });
+        return blocks;
+    }
+
     async function publishIt() {
         if (!article.title || article.title === "") {
             alert("Oops! Title is missing.");
@@ -34,6 +47,9 @@
             timer = setTimeout(async () => {
                 savedStatus = "Saving...";
                 const outputData = await editor.save();
+
+                // TODO: Remove this once the editor/code plugin has fixed strip html tags issue
+                outputData.blocks = fixCodeBlocks(outputData.blocks);
 
                 await api.put("articles/" + article._id, {
                     title: article.title,
@@ -171,7 +187,7 @@
         <i class="icofont-save" />
         {#if savedStatus === 'Saving...'}{savedStatus}{:else}Save Draft{/if}
     </button>
-    <a rel="prefetch" class="btn btn-secondry" target="_blanc" href={`/a/${article.short_id}`}>
+    <a rel="prefetch" class="btn btn-secondry" href={`/a/${article.short_id}`}>
         <i class="icofont-play" />
         Preview
     </a>
