@@ -37,9 +37,7 @@
             </a>
 
             <div class={`flex-1 ${$themeStore.bgColor}`}>
-
                 <a rel="prefetch" href="/" class="px-4 py-2 hover:bg-white hover:shadow">Home</a>
-                <a rel="prefetch" href="/about" class="px-4 py-2 hover:bg-white hover:shadow">About</a>
                 {#if !$userStore}
                     <a rel="prefetch" href="/auth/signup" class="px-4 py-2 hover:bg-white hover:shadow">Sign up</a>
                     <a rel="prefetch" href="/auth/signin" class="px-4 py-2 hover:bg-white hover:shadow">Login</a>
@@ -49,7 +47,6 @@
             {#if $userStore}
                 <a rel="prefetch" class="px-4 py-2 hover:bg-white hover:shadow " href={`/u/me`}>My Profile</a>
             {/if}
-            <a class="px-4 py-2 hover:bg-white hover:shadow" href={`/feedback`}>Feedback</a>
         </div>
     </nav>
 </Headroom>
