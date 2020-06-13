@@ -60,6 +60,7 @@
                             </ul>
                         {/if}
                     {:catch error}
+                        {console.log(error)}
                         <p class="absolute p-4 text-red-500">Oops! something went wrong</p>
                     {/await}
                 {/if}
