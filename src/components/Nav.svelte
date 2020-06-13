@@ -14,7 +14,7 @@
             openSearchWindow = false;
         } else {
             openSearchWindow = true;
-            let res = await fetch(`${process.env.SAPPER_APP_SEARRCH_URL}/.netlify/functions/search?search=${trimmedQuery}`);
+            let res = await fetch(`${process.env.SAPPER_APP_SEARCH_URL}/.netlify/functions/search?search=${trimmedQuery}`);
             let result = res.json();
             if (res.ok) {
                 return result;
