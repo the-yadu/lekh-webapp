@@ -1,51 +1,76 @@
 <script>
     import Headroom from "svelte-headroom";
+    import get from "lodash/get";
     import { slide } from "svelte/transition";
     import { userStore, themeStore } from "../stores";
+    let openSearchWindow = false;
+
+    let timer;
+    let promise;
+
+    async function getSearchResults(query) {
+        let trimmedQuery = query.trim();
+        if (trimmedQuery === "") {
+            openSearchWindow = false;
+        } else {
+            openSearchWindow = true;
+            let res = await fetch(`${process.env.SAPPER_APP_SEARRCH_URL}/.netlify/functions/search?search=${trimmedQuery}`);
+            let result = res.json();
+            if (res.ok) {
+                return result;
+            } else {
+                throw new Error(result);
+            }
+        }
+    }
+
+    const debounce = v => {
+        clearTimeout(timer);
+        timer = setTimeout(async () => {
+            promise = getSearchResults(v);
+        }, 750);
+    };
 </script>
 
-<style>
-    .menu-icon {
-        width: 30px;
-        cursor: pointer;
-        display: inline-block;
-    }
-    .menu-icon__line {
-        height: 2px;
-        width: 30px;
-        display: block;
-        margin-bottom: 4px;
-    }
-    .menu-icon__line-left {
-        width: 15px;
-    }
-    .menu-icon__line-right {
-        width: 15px;
-        float: right;
-    }
-</style>
-
 <Headroom offset={50}>
-
     <nav class={$themeStore.bgColor}>
-        <div class="container flex items-center h-4 px-4 py-8 mx-auto">
-
-            <a class="mr-4 menu-icon" href="/">
-                <span class={`bg-gray-900 menu-icon__line menu-icon__line-left`} />
-                <span class={`bg-gray-900 menu-icon__line`} />
-                <span class={`bg-gray-900 menu-icon__line menu-icon__line-right`} />
-            </a>
-
-            <div class={`flex-1 ${$themeStore.bgColor}`}>
-                <a rel="prefetch" href="/" class="px-4 py-2 hover:bg-white hover:shadow">Home</a>
-                {#if !$userStore}
-                    <a rel="prefetch" href="/auth/signup" class="px-4 py-2 hover:bg-white hover:shadow">Sign up</a>
-                    <a rel="prefetch" href="/auth/signin" class="px-4 py-2 hover:bg-white hover:shadow">Login</a>
+        <div class="container flex items-center mx-auto">
+            <a rel="prefetch" href="/" class="inline-block p-4">Home</a>
+            <div class="flex-auto">
+                <input
+                    type="search"
+                    class={`w-full p-4 ${$themeStore.bgColor} border-b outline-none`}
+                    placeholder="search any article..."
+                    on:keyup={({ target: { value } }) => debounce(value)}
+                    on:blur={() => setTimeout(() => (openSearchWindow = false), 100)}
+                    on:focus={() => (openSearchWindow = true)} />
+                {#if openSearchWindow}
+                    {#await promise}
+                        <p class="absolute p-4 italic ">Searching...</p>
+                    {:then results}
+                        {#if results}
+                            <ul class="absolute max-w-xl bg-white border shadow-lg">
+                                {#each results as result}
+                                    {#if get(result, 'title')}
+                                        <li class="hover:bg-gray-200">
+                                            <a class="inline-block w-full p-4" href={result.from.join('/')}>{result.title}</a>
+                                        </li>
+                                    {/if}
+                                {/each}
+                            </ul>
+                        {/if}
+                    {:catch error}
+                        <p class="absolute p-4 text-red-500">Oops! something went wrong</p>
+                    {/await}
                 {/if}
             </div>
 
+            {#if !$userStore}
+                <a rel="prefetch" href="/auth/signup" class="inline-block p-4">Sign up</a>
+                <a rel="prefetch" href="/auth/signin" class="inline-block p-4">Login</a>
+            {/if}
             {#if $userStore}
-                <a rel="prefetch" class="px-4 py-2 hover:bg-white hover:shadow " href={`/u/me`}>My Profile</a>
+                <a rel="prefetch" class="inline-block p-4 " href={`/u/me`}>My Profile</a>
             {/if}
         </div>
     </nav>
