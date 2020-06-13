@@ -13,4 +13,4 @@ package = "@netlify/plugin-sitemap"
 [[plugins]]
   package = "netlify-plugin-search-index"
   [plugins.inputs]
-    exclude = ["/icofont/","service-worker-index.html","/index.html"]
+    exclude = ["/icofont/","service-worker-index.html"]
