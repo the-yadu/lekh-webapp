@@ -9,4 +9,4 @@ package = "@netlify/plugin-sitemap"
   buildDir = "__sapper__/export"
   prettyURLs = true
 [[plugins]]
-package = netlify-plugin-search-index
+package = "netlify-plugin-search-index"
