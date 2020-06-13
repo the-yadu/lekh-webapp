@@ -8,3 +8,8 @@ package = "@netlify/plugin-sitemap"
   [plugins.inputs]
   buildDir = "__sapper__/export"
   prettyURLs = true
+[[build]]
+  command = npm run export"
+  functions = "functions" # must specify a functions folder for this to work
+[[plugins]]
+  package = "netlify-plugin-search-index"
