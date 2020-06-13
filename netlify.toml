@@ -12,3 +12,5 @@ package = "@netlify/plugin-sitemap"
   functions = "functions" # must specify a functions folder for this to work
 [[plugins]]
   package = "netlify-plugin-search-index"
+  [plugins.inputs]
+    ignore = ["/icofont/"]

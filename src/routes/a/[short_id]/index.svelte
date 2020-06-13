@@ -1,17 +1,26 @@
 <script context="module">
+    import get from "lodash/get";
+    import keyword_extractor from "keyword-extractor";
     import { convertJSOnToHTML, api } from "../../../helpers";
     import { themeStore } from "../../../stores";
-    import get from "lodash/get";
     export async function preload({ params, query }) {
         // the `slug` parameter is available because
         // this file is called [slug].svelte
         const { data } = await api.get(`articles?short_id=${params.short_id}`);
         const html = convertJSOnToHTML(get(data, "[0].json_data"));
+        const content = html.replace(/(<([^>]+)>)/gi, " ");
 
         return {
             article: {
                 title: get(data, "[0].title"),
                 html,
+                content,
+                keywords: keyword_extractor.extract(content, {
+                    language: "english",
+                    remove_digits: true,
+                    return_changed_case: true,
+                    remove_duplicates: false
+                }),
                 author: get(data, "[0].author")
             },
             title: data.title
@@ -32,8 +41,8 @@
 <svelte:head>
     <title>{article.title}</title>
     <meta name="title" content={article.title} />
-    <meta name="description" content={article.html.replace(/(<([^>]+)>)/gi, '')} />
-    <meta name="keywords" content="blog, minimal blog, content writing" />
+    <meta name="description" content={article.content} />
+    <meta name="keywords" content={article.keywords.join(', ')} />
     <meta name="robots" content="index, follow" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="language" content="English" />
