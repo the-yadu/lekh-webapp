@@ -3,3 +3,8 @@
   from = "/*"
   to = "/index.html"
   status = 200
+[[plugins]]
+package = "@netlify/plugin-sitemap"
+  [plugins.inputs]
+  buildDir = "__sapper__/export"
+  prettyURLs = false
