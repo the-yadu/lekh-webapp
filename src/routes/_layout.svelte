@@ -5,6 +5,9 @@
     import { themeStore } from "../stores";
     import { derived } from "svelte/store";
     const { preloading } = stores();
+    const delayedPreloading = derived(preloading, (currentPreloading, set) => {
+        setTimeout(() => set(currentPreloading), 250);
+    });
     export let segment;
 </script>
 
@@ -12,7 +15,7 @@
 
 <main class={`min-h-screen mt-12 ${$themeStore.bgColor} ${$themeStore.textColor}`}>
 
-    {#if $preloading}
+    {#if $preloading && $delayedPreloading}
         <div class="fixed top-0 left-0 w-full text-4xl text-center bg-gray-100">Loading...</div>
     {/if}
     <slot />
